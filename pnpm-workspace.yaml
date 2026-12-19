@@ -1,2 +1,2 @@
 overrides:
-  "@google-cloud/local-auth>google-auth-library": "^11.4.1"
+    "@google-cloud/local-auth>google-auth-library": "^11.4.1"

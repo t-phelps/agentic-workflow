@@ -1,0 +1,5 @@
+pnpm-lock.yaml
+credentials*.json
+token*.json
+dist
+drizzle/meta
