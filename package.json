@@ -8,18 +8,24 @@
         "node": ">=24"
     },
     "scripts": {
-        "dev": "node --watch src/index.ts",
-        "start": "node src/index.ts",
+        "dev": "node --env-file=.env --watch src/index.ts",
+        "start": "node --env-file=.env src/index.ts",
         "lint": "tsc --noEmit && eslint .",
         "lint:fix": "eslint . --fix",
         "typecheck": "tsc --noEmit",
         "format": "prettier --write .",
-        "format:check": "prettier --check ."
+        "format:check": "prettier --check .",
+        "db:generate": "drizzle-kit generate",
+        "db:migrate": "drizzle-kit migrate",
+        "db:push": "drizzle-kit push",
+        "db:studio": "drizzle-kit studio"
     },
     "devDependencies": {
         "@eslint/js": "^10.0.1",
         "@types/html-to-text": "^9.0.4",
         "@types/node": "^26.6.12",
+        "@types/pg": "^8.23.1",
+        "drizzle-kit": "^0.31.11",
         "eslint": "^10.17.0",
         "eslint-config-prettier": "^10.2.0",
         "jiti": "^2.7.0",
@@ -29,7 +35,9 @@
     },
     "dependencies": {
         "@google-cloud/local-auth": "^3.0.1",
+        "drizzle-orm": "^0.45.4",
         "googleapis": "^191.0.0",
-        "html-to-text": "^10.0.1"
+        "html-to-text": "^10.0.1",
+        "pg": "^8.23.1"
     }
 }
