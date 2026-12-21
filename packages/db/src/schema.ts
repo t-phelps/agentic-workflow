@@ -1,7 +1,7 @@
 import { pgTable, text, timestamp } from "drizzle-orm/pg-core";
 
 // One row per Gmail message. Columns mirror the Email interface in
-// src/index.ts; everything except id is nullable, as it is optional there.
+// apps/ingest/src/index.ts; everything except id is nullable, as it is optional there.
 export const emails = pgTable("emails", {
     // Gmail's own message id, not auto-incremented. Being the primary key makes
     // it unique, so re-running the fetch can skip emails already stored.

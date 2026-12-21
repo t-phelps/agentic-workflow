@@ -1,0 +1,26 @@
+{
+    "name": "@job-tracker/db",
+    "version": "0.1.0",
+    "private": true,
+    "description": "Drizzle schema, migrations and Postgres client",
+    "type": "module",
+    "exports": {
+        ".": "./src/index.ts",
+        "./schema": "./src/schema.ts"
+    },
+    "scripts": {
+        "typecheck": "tsc --noEmit",
+        "db:generate": "drizzle-kit generate",
+        "db:migrate": "drizzle-kit migrate",
+        "db:push": "drizzle-kit push",
+        "db:studio": "drizzle-kit studio"
+    },
+    "dependencies": {
+        "drizzle-orm": "catalog:",
+        "pg": "^8.23.1"
+    },
+    "devDependencies": {
+        "@types/pg": "^8.23.1",
+        "drizzle-kit": "^0.31.11"
+    }
+}

@@ -1,6 +1,16 @@
 # agentic-workflow
 
-Script that fetches job-related emails from Gmail and stores them in Postgres. Strict TypeScript, run directly by Node 24's built-in type stripping (no build step).
+Job application tracker. Fetches job-related emails from Gmail and stores them in Postgres; classifying them with the Claude API comes next. Strict TypeScript, run directly by Node 24's built-in type stripping (no build step).
+
+## Layout
+
+This is a pnpm workspace:
+
+- `packages/db` (`@job-tracker/db`): Drizzle schema, migrations and Postgres client, shared by the apps
+- `apps/ingest` (`@job-tracker/ingest`): fetches emails from Gmail and saves them
+- `apps/classification-and-extraction` (`@job-tracker/classification-and-extraction`): placeholder for the classifier
+
+Add a dependency to one package with `pnpm --filter @job-tracker/<name> add <package>`.
 
 ## Setup
 
@@ -14,17 +24,20 @@ You also need a Google OAuth client file saved as `credentials.json` in the proj
 
 ## Scripts
 
-- `pnpm dev`: run `src/index.ts` and rerun it when files change
-- `pnpm start`: run once
-- `pnpm lint`: type-check (`tsc --noEmit`), then ESLint (`strictTypeChecked`)
+Run these from the project root.
+
+- `pnpm ingest`: fetch and store emails once
+- `pnpm ingest:dev`: the same, rerunning when files change
+- `pnpm typecheck`: type-check every package
+- `pnpm lint`: type-check, then ESLint (`strictTypeChecked`)
 - `pnpm lint:fix`: ESLint with autofix
 - `pnpm format` / `pnpm format:check`: format with Prettier, or check formatting
-- `pnpm db:generate`: create a migration in `drizzle/` after changing `src/db/schema.ts`
+- `pnpm db:generate`: create a migration in `packages/db/drizzle/` after changing `packages/db/src/schema.ts`
 - `pnpm db:migrate`: apply pending migrations to the database
 - `pnpm db:studio`: browse the database in Drizzle Studio
 
-`dev` and `start` load `.env` themselves, so `DATABASE_URL` must be set there.
+The ingest and `db:*` scripts load the root `.env` themselves, so `DATABASE_URL` must be set there.
 
 ## Filtering
 
-What counts as a job email is set by the subject keywords and sender domains in `src/filters.ts`.
+What counts as a job email is set by the subject keywords and sender domains in `apps/ingest/src/filters.ts`.
