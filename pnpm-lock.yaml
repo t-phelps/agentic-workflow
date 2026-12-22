@@ -4,47 +4,25 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+catalogs:
+  default:
+    drizzle-orm:
+      specifier: ^0.45.4
+      version: 0.45.4
+
 overrides:
   '@google-cloud/local-auth>google-auth-library': ^11.4.1
 
 importers:
 
   .:
-    dependencies:
-      '@anthropic-ai/sdk':
-        specifier: ^1.23.0
-        version: 1.23.0
-      '@google-cloud/local-auth':
-        specifier: ^3.0.1
-        version: 3.0.1
-      drizzle-orm:
-        specifier: ^0.45.4
-        version: 0.45.4(@opentelemetry/api@1.10.0)(@types/pg@8.23.1)(pg@8.23.1)
-      googleapis:
-        specifier: ^191.0.0
-        version: 191.0.0
-      html-to-text:
-        specifier: ^10.0.1
-        version: 10.0.1
-      pg:
-        specifier: ^8.23.1
-        version: 8.23.1
     devDependencies:
       '@eslint/js':
         specifier: ^10.0.1
         version: 10.0.1(eslint@10.17.0(jiti@2.7.0))
-      '@types/html-to-text':
-        specifier: ^9.0.4
-        version: 9.0.4
       '@types/node':
         specifier: ^26.6.12
         version: 26.6.12
-      '@types/pg':
-        specifier: ^8.23.1
-        version: 8.23.1
-      drizzle-kit:
-        specifier: ^0.31.11
-        version: 0.31.11
       eslint:
         specifier: ^10.17.0
         version: 10.17.0(jiti@2.7.0)
@@ -63,6 +41,47 @@ importers:
       typescript-eslint:
         specifier: ^8.76.0
         version: 8.76.0(eslint@10.17.0(jiti@2.7.0))(typescript@6.0.3)
+
+  apps/classification-and-extraction:
+    dependencies:
+      '@anthropic-ai/sdk':
+        specifier: ^1.23.0
+        version: 1.23.0
+
+  apps/ingest:
+    dependencies:
+      '@google-cloud/local-auth':
+        specifier: ^3.0.1
+        version: 3.0.1
+      '@job-tracker/db':
+        specifier: workspace:*
+        version: link:../../packages/db
+      googleapis:
+        specifier: ^191.0.0
+        version: 191.0.0
+      html-to-text:
+        specifier: ^10.0.1
+        version: 10.0.1
+    devDependencies:
+      '@types/html-to-text':
+        specifier: ^9.0.4
+        version: 9.0.4
+
+  packages/db:
+    dependencies:
+      drizzle-orm:
+        specifier: 'catalog:'
+        version: 0.45.4(@opentelemetry/api@1.10.0)(@types/pg@8.23.1)(pg@8.23.1)
+      pg:
+        specifier: ^8.23.1
+        version: 8.23.1
+    devDependencies:
+      '@types/pg':
+        specifier: ^8.23.1
+        version: 8.23.1
+      drizzle-kit:
+        specifier: ^0.31.11
+        version: 0.31.11
 
 packages:
 

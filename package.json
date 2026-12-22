@@ -2,7 +2,7 @@
     "name": "agentic-workflow",
     "version": "0.1.0",
     "private": true,
-    "description": "Script for extracting emails from Google",
+    "description": "Job application tracker: Gmail ingestion, classification and extraction",
     "type": "module",
     "packageManager": "pnpm@12.23.0",
     "engines": {
@@ -15,37 +15,26 @@
         }
     },
     "scripts": {
-        "dev": "node --env-file=.env --watch src/index.ts",
-        "start": "node --env-file=.env src/index.ts",
-        "lint": "tsc --noEmit && eslint .",
+        "ingest": "pnpm --filter @job-tracker/ingest start",
+        "ingest:dev": "pnpm --filter @job-tracker/ingest dev",
+        "lint": "pnpm typecheck && eslint .",
         "lint:fix": "eslint . --fix",
-        "typecheck": "tsc --noEmit",
+        "typecheck": "tsc --noEmit && pnpm -r typecheck",
         "format": "prettier --write .",
         "format:check": "prettier --check .",
-        "db:generate": "drizzle-kit generate",
-        "db:migrate": "drizzle-kit migrate",
-        "db:push": "drizzle-kit push",
-        "db:studio": "drizzle-kit studio"
+        "db:generate": "pnpm --filter @job-tracker/db db:generate",
+        "db:migrate": "pnpm --filter @job-tracker/db db:migrate",
+        "db:push": "pnpm --filter @job-tracker/db db:push",
+        "db:studio": "pnpm --filter @job-tracker/db db:studio"
     },
     "devDependencies": {
         "@eslint/js": "^10.0.1",
-        "@types/html-to-text": "^9.0.4",
         "@types/node": "^26.6.12",
-        "@types/pg": "^8.23.1",
-        "drizzle-kit": "^0.31.11",
         "eslint": "^10.17.0",
         "eslint-config-prettier": "^10.2.0",
         "jiti": "^2.7.0",
         "prettier": "^3.10.3",
         "typescript": "~6.0.3",
         "typescript-eslint": "^8.76.0"
-    },
-    "dependencies": {
-        "@anthropic-ai/sdk": "^1.23.0",
-        "@google-cloud/local-auth": "^3.0.1",
-        "drizzle-orm": "^0.45.4",
-        "googleapis": "^191.0.0",
-        "html-to-text": "^10.0.1",
-        "pg": "^8.23.1"
     }
 }

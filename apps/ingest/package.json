@@ -1,0 +1,21 @@
+{
+    "name": "@job-tracker/ingest",
+    "version": "0.1.0",
+    "private": true,
+    "description": "Fetches job-related emails from Gmail and stores them in Postgres",
+    "type": "module",
+    "scripts": {
+        "dev": "node --env-file=../../.env --watch src/index.ts",
+        "start": "node --env-file=../../.env src/index.ts",
+        "typecheck": "tsc --noEmit"
+    },
+    "dependencies": {
+        "@google-cloud/local-auth": "^3.0.1",
+        "@job-tracker/db": "workspace:*",
+        "googleapis": "^191.0.0",
+        "html-to-text": "^10.0.1"
+    },
+    "devDependencies": {
+        "@types/html-to-text": "^9.0.4"
+    }
+}

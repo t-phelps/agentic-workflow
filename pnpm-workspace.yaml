@@ -1,2 +1,9 @@
+packages:
+    - "packages/*"
+    - "apps/*"
+
+catalog:
+    drizzle-orm: "^0.45.4"
+
 overrides:
     "@google-cloud/local-auth>google-auth-library": "^11.4.1"

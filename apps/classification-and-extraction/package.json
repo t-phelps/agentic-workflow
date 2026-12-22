@@ -1,0 +1,13 @@
+{
+    "name": "@job-tracker/classification-and-extraction",
+    "version": "0.1.0",
+    "private": true,
+    "description": "Classifies stored emails and extracts application details with the Claude API",
+    "type": "module",
+    "scripts": {
+        "typecheck": "tsc --noEmit"
+    },
+    "dependencies": {
+        "@anthropic-ai/sdk": "^1.23.0"
+    }
+}

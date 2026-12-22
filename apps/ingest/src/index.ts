@@ -1,12 +1,12 @@
 import path from "node:path";
 import process from "node:process";
 import { authenticate } from "@google-cloud/local-auth";
+import { db } from "@job-tracker/db";
+import { emails } from "@job-tracker/db/schema";
 import { google } from "googleapis";
 import type { Auth, gmail_v1 } from "googleapis";
 import { convert } from "html-to-text";
 import { queryBySender, queryBySubject } from "./filters.ts";
-import { db } from "./db/index.ts";
-import { emails } from "./db/schema.ts";
 
 interface Email {
     readonly id: string;
@@ -20,8 +20,11 @@ interface Email {
 
 // The scope for reading Gmail.
 const SCOPES = ["https://www.googleapis.com/auth/gmail.readonly"];
-// The path to the credentials file.
-const CREDENTIALS_PATH = path.join(process.cwd(), "credentials.json");
+// The credentials file lives in the repo root, whatever directory this runs from.
+const CREDENTIALS_PATH = path.join(
+    import.meta.dirname,
+    "../../../credentials.json",
+);
 // Gmail search query. An email matches if its subject has a keyword OR it comes
 // from one of the sender domains, so recruiters writing from their own company
 // domain are still caught.
