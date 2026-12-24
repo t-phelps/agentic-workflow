@@ -5,9 +5,12 @@
     "description": "Classifies stored emails and extracts application details with the Claude API",
     "type": "module",
     "scripts": {
+        "start": "node --env-file=../../.env src/index.ts",
         "typecheck": "tsc --noEmit"
     },
     "dependencies": {
-        "@anthropic-ai/sdk": "^1.23.0"
+        "@anthropic-ai/sdk": "^1.23.0",
+        "@job-tracker/db": "workspace:*",
+        "@job-tracker/types": "workspace:*"
     }
 }

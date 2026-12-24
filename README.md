@@ -7,6 +7,7 @@ Job application tracker. Fetches job-related emails from Gmail and stores them i
 This is a pnpm workspace:
 
 - `packages/db` (`@job-tracker/db`): Drizzle schema, migrations and Postgres client, shared by the apps
+- `packages/types` (`@job-tracker/types`): TypeScript types shared by the apps, such as `Email`
 - `apps/ingest` (`@job-tracker/ingest`): fetches emails from Gmail and saves them
 - `apps/classification-and-extraction` (`@job-tracker/classification-and-extraction`): placeholder for the classifier
 
