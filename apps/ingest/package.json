@@ -13,6 +13,7 @@
         "@google-cloud/local-auth": "^3.0.1",
         "@job-tracker/db": "workspace:*",
         "@job-tracker/types": "workspace:*",
+        "awilix": "catalog:",
         "googleapis": "^191.0.0",
         "html-to-text": "^10.0.1"
     },

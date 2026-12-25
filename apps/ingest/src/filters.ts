@@ -30,7 +30,7 @@ export const SENDER_DOMAINS = [
     "bamboohr.com",
 ] as const;
 
-export function queryBySubject(): string {
+function queryBySubject(): string {
     // Quote multi-word phrases so Gmail matches them as a phrase, not as
     // separate words.
     return SUBJECT_KEYWORDS.map((k) => (k.includes(" ") ? `"${k}"` : k)).join(
@@ -38,6 +38,11 @@ export function queryBySubject(): string {
     );
 }
 
-export function queryBySender(): string {
+function queryBySender(): string {
     return SENDER_DOMAINS.join(" OR ");
 }
+
+// Gmail search query. An email matches if its subject has a keyword OR it comes
+// from one of the sender domains, so recruiters writing from their own company
+// domain are still caught.
+export const JOB_EMAIL_QUERY = `subject:(${queryBySubject()}) OR from:(${queryBySender()})`;
