@@ -48,3 +48,5 @@ export const classificationJobs = pgTable("classification_jobs", {
  */
 export type ClassificationJob = typeof classificationJobs.$inferSelect;
 export type NewClassificationJob = typeof classificationJobs.$inferInsert;
+export type EmailRow = typeof emails.$inferSelect;
+export type NewEmailRow = typeof emails.$inferInsert;
