@@ -17,6 +17,7 @@
     "scripts": {
         "ingest": "pnpm --filter @job-tracker/ingest start",
         "ingest:dev": "pnpm --filter @job-tracker/ingest dev",
+        "classify": "pnpm --filter @job-tracker/classification-and-extraction start",
         "lint": "pnpm typecheck && eslint .",
         "lint:fix": "eslint . --fix",
         "typecheck": "tsc --noEmit && pnpm -r typecheck",

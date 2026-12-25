@@ -1,22 +1,17 @@
 import path from "node:path";
 import process from "node:process";
 import { authenticate } from "@google-cloud/local-auth";
-import { db } from "@job-tracker/db";
-import { emails } from "@job-tracker/db/schema";
+import { db, type Transaction } from "@job-tracker/db";
+import {
+    classificationJobs,
+    emails,
+    type NewClassificationJob,
+} from "@job-tracker/db/schema";
+import type { Email } from "@job-tracker/types";
 import { google } from "googleapis";
 import type { Auth, gmail_v1 } from "googleapis";
 import { convert } from "html-to-text";
 import { queryBySender, queryBySubject } from "./filters.ts";
-
-interface Email {
-    readonly id: string;
-    readonly threadId?: string | undefined;
-    readonly receivedAt?: Date | undefined;
-    readonly from?: string | undefined;
-    readonly subject?: string | undefined;
-    readonly body?: string | undefined;
-    readonly attachments?: string | undefined;
-}
 
 // The scope for reading Gmail.
 const SCOPES = ["https://www.googleapis.com/auth/gmail.readonly"];
@@ -175,8 +170,31 @@ async function getEmailsById(
 // Emails already stored (same Gmail id) are skipped, so re-running is safe.
 // No try/catch here: a failed insert propagates to the top-level .catch, which
 // logs it and sets the exit code.
-async function saveEmails(emailList: Email[]): Promise<void> {
-    await db.insert(emails).values(emailList).onConflictDoNothing();
+// Returns the ids of the newly inserted emails only.
+async function saveEmails(
+    emailList: Email[],
+    tx: Transaction,
+): Promise<string[]> {
+    const rows = await tx
+        .insert(emails)
+        .values(emailList)
+        .onConflictDoNothing()
+        .returning({ id: emails.id });
+    return rows.map((row) => row.id);
+}
+
+async function createJob(emailIds: string[], tx: Transaction): Promise<void> {
+    // Drizzle throws on an empty insert, which is what a run with no new mail gives.
+    if (emailIds.length === 0) return;
+    await tx
+        .insert(classificationJobs)
+        .values(mapEmailIdsToClassificationJobs(emailIds));
+}
+
+function mapEmailIdsToClassificationJobs(
+    emailIds: string[],
+): NewClassificationJob[] {
+    return emailIds.map((emailId) => ({ emailId, status: "pending" }));
 }
 
 async function getEmails(): Promise<void> {
@@ -194,7 +212,13 @@ async function getEmails(): Promise<void> {
     if (messageIds.length === 0) return;
 
     const emailList = await getEmailsById(messageIds, gmail);
-    await saveEmails(emailList);
+    console.log(`Fetched ${String(emailList.length)} emails`);
+
+    // One transaction, so an email is never saved without its job.
+    await db.transaction(async (tx) => {
+        const newIds = await saveEmails(emailList, tx);
+        await createJob(newIds, tx);
+    });
 }
 
 try {
