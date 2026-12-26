@@ -77,6 +77,12 @@ const schema = {
             type: "string",
             description: "One sentence summarizing the email.",
         },
+        confidence: {
+            type: "string",
+            enum: ["high", "medium", "low"],
+            description:
+                "How sure you are of the category, company and job_title. high: the email states them clearly. medium: one needed interpretation. low: the email is ambiguous and a person should check it. A field that is null because the email doesn't state it does not lower confidence.",
+        },
     },
     required: [
         "category",
@@ -86,6 +92,7 @@ const schema = {
         "action_required",
         "action_due_date",
         "summary",
+        "confidence",
     ],
     additionalProperties: false,
 } as const;
