@@ -11,6 +11,7 @@
     "dependencies": {
         "@anthropic-ai/sdk": "^1.23.0",
         "@job-tracker/db": "workspace:*",
-        "@job-tracker/types": "workspace:*"
+        "@job-tracker/types": "workspace:*",
+        "awilix": "catalog:"
     }
 }

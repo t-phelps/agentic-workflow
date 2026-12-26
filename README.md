@@ -6,10 +6,12 @@ Job application tracker. Fetches job-related emails from Gmail and stores them i
 
 This is a pnpm workspace:
 
-- `packages/db` (`@job-tracker/db`): Drizzle schema, migrations and Postgres client, shared by the apps
+- `packages/db` (`@job-tracker/db`): Drizzle schema, migrations, Postgres client and repositories, shared by the apps
 - `packages/types` (`@job-tracker/types`): TypeScript types shared by the apps, such as `Email`
 - `apps/ingest` (`@job-tracker/ingest`): fetches emails from Gmail and saves them
-- `apps/classification-and-extraction` (`@job-tracker/classification-and-extraction`): placeholder for the classifier
+- `apps/classification-and-extraction` (`@job-tracker/classification-and-extraction`): claims queued emails and classifies them with the Claude API
+
+Each app wires its classes together with [awilix](https://github.com/jeffijoe/awilix) in `src/container.ts`. To add a class, take its dependencies as one constructor object, then add it to `Cradle` and the registrations there. Pure functions are imported directly, not registered.
 
 Add a dependency to one package with `pnpm --filter @job-tracker/<name> add <package>`.
 
