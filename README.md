@@ -1,6 +1,6 @@
 # agentic-workflow
 
-Job application tracker. Fetches job-related emails from Gmail and stores them in Postgres; classifying them with the Claude API comes next. Strict TypeScript, run directly by Node 24's built-in type stripping (no build step).
+Job application tracker. Fetches job-related emails from Gmail and stores them in Postgres, then classifies them with the Claude API. Classification results are only printed for now, not saved. Strict TypeScript, run directly by Node 24's built-in type stripping (no build step).
 
 ## Layout
 
@@ -23,6 +23,8 @@ cp .env.example .env    # then set DATABASE_URL to your Postgres connection stri
 pnpm db:migrate         # create the tables
 ```
 
+The classifier also needs an `ANTHROPIC_API_KEY` in `.env`.
+
 You also need a Google OAuth client file saved as `credentials.json` in the project root. The first run opens a browser to sign in to Gmail.
 
 ## Scripts
@@ -31,6 +33,7 @@ Run these from the project root.
 
 - `pnpm ingest`: fetch and store emails once
 - `pnpm ingest:dev`: the same, rerunning when files change
+- `pnpm classify`: classify one batch of up to 5 queued emails. It marks each classified job done without saving its result ([#13](https://github.com/t-phelps/agentic-workflow/issues/13)), so don't run it on a database you care about yet
 - `pnpm typecheck`: type-check every package
 - `pnpm lint`: type-check, then ESLint (`strictTypeChecked`)
 - `pnpm lint:fix`: ESLint with autofix
@@ -39,7 +42,7 @@ Run these from the project root.
 - `pnpm db:migrate`: apply pending migrations to the database
 - `pnpm db:studio`: browse the database in Drizzle Studio
 
-The ingest and `db:*` scripts load the root `.env` themselves, so `DATABASE_URL` must be set there.
+The ingest, classify and `db:*` scripts load the root `.env` themselves, so `DATABASE_URL` must be set there.
 
 ## Filtering
 
